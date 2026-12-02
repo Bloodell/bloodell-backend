@@ -23,12 +23,14 @@ import br.edu.cesar.bloodell.suporte.dados.VeiculoRepositoryJpa;
 import java.util.Map;
 import java.util.UUID;
 import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.resttestclient.TestRestTemplate;
 import org.springframework.boot.resttestclient.autoconfigure.AutoConfigureTestRestTemplate;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.jdbc.core.JdbcTemplate;
 
 @AutoConfigureTestRestTemplate
 class EntregaIT extends TesteDeIntegracao {
@@ -40,6 +42,18 @@ class EntregaIT extends TesteDeIntegracao {
     @Autowired private VeiculoRepositoryJpa veiculos;
     @Autowired private RequisicaoRepositoryJpa requisicoes;
     @Autowired private EntregaRepositoryJpa entregas;
+    @Autowired private JdbcTemplate jdbc;
+
+    /**
+     * O PostgreSQL do suporte de integração é compartilhado pelas classes. Alguns
+     * cenários inserem unidades com IDs explícitos, deixando a sequence desalinhada.
+     * Cada cenário desta classe começa, portanto, com as tabelas e as sequences
+     * reiniciadas, em vez de assumir que o próximo ID está livre.
+     */
+    @BeforeEach
+    void isolarDadosDoCenario() {
+        limparBanco(jdbc);
+    }
 
     @Test
     @DisplayName("a API planeja, despacha, transporta e conclui uma entrega persistida")
