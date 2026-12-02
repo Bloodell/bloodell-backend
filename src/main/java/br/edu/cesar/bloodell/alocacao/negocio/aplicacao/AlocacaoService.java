@@ -7,6 +7,9 @@ import br.edu.cesar.bloodell.alocacao.apresentacao.AlocacaoDtos.BolsaAlocadaResp
 import br.edu.cesar.bloodell.alocacao.apresentacao.AlocacaoDtos.PassoDaDecisao;
 import br.edu.cesar.bloodell.alocacao.apresentacao.AlocacaoDtos.ResultadoAlocacaoResposta;
 import br.edu.cesar.bloodell.alocacao.negocio.dominio.DiarioDaDecisao;
+import br.edu.cesar.bloodell.alocacao.negocio.dominio.Alocacao;
+import br.edu.cesar.bloodell.alocacao.negocio.dominio.BolsaParaAlocacao;
+import br.edu.cesar.bloodell.alocacao.negocio.dominio.CriterioElegibilidade;
 import br.edu.cesar.bloodell.alocacao.negocio.dominio.PoliticaDeAlocacao;
 import br.edu.cesar.bloodell.doacaoebolsa.dados.orm.Bolsa;
 import br.edu.cesar.bloodell.doacaoebolsa.negocio.dominio.EstadoBolsa;
@@ -24,6 +27,7 @@ import br.edu.cesar.bloodell.suporte.dados.UnidadeRepositoryJpa;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
@@ -104,6 +108,13 @@ public class AlocacaoService {
             solicitado += item.getQuantidade();
             String tipoPedido = item.getTipoSolicitado().formatado();
             String componente = item.getComponente().name();
+            Alocacao alocacao = new Alocacao(
+                    UUID.nameUUIDFromBytes(("requisicao-" + requisicao.getId() + "-item-" + item.getId()).getBytes()),
+                    StatusRequisicao.NA_FILA,
+                    new CriterioElegibilidade(
+                            tipoDe(item.getTipoSolicitado().formatado()),
+                            new br.edu.cesar.bloodell.alocacao.negocio.dominio.TipoComponente(componente),
+                            item.faltando()));
 
             while (!item.totalmenteAtendido()) {
                 BolsaAed candidata = politica.escolher(estoque, tipoPedido, componente, diario);
@@ -124,6 +135,12 @@ public class AlocacaoService {
                     continue;
                 }
 
+                alocacao.reservar(new BolsaParaAlocacao(
+                        UUID.nameUUIDFromBytes(("bolsa-" + bolsa.getId()).getBytes()),
+                        bolsa.getStatus(), bolsa.getDataValidade(),
+                        tipoDe(bolsa.getTipoSanguineo().formatado()),
+                        new br.edu.cesar.bloodell.alocacao.negocio.dominio.TipoComponente(bolsa.getComponente().name())), hoje);
+
                 acesso.exigirRecurso(bolsa);
                 EstadoBolsa anterior = bolsa.getStatus();
                 bolsa.reservarPara(hoje);
@@ -141,6 +158,10 @@ public class AlocacaoService {
                 alocadas.add(new BolsaAlocadaResposta(bolsa.getId(), bolsa.getCodigo(),
                         bolsa.getTipoSanguineo().formatado(), bolsa.getComponente().name(),
                         bolsa.getDataValidade().toString(), bolsa.getSequenciaEntrada()));
+            }
+
+            if (!alocacao.itens().isEmpty()) {
+                alocacao.confirmar();
             }
         }
 
@@ -186,5 +207,11 @@ public class AlocacaoService {
                     bolsa.getStatus().name()));
         }
         return lista;
+    }
+
+    private br.edu.cesar.bloodell.alocacao.negocio.dominio.TipoSanguineo tipoDe(String compacto) {
+        String texto = compacto.trim();
+        return new br.edu.cesar.bloodell.alocacao.negocio.dominio.TipoSanguineo(
+                texto.substring(0, texto.length() - 1), texto.substring(texto.length() - 1));
     }
 }

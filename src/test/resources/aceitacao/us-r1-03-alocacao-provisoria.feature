@@ -9,7 +9,7 @@ Funcionalidade: Processar alocação provisória U1
     E um hospital cadastrado
 
   @R1-03B
-  Cenário: aloca a primeira bolsa do mesmo tipo pela ordem de chegada, sem FEFO
+  Cenário: aloca a bolsa compatível com validade mais próxima, por FEFO
     Dado as doações registradas no hemocentro, nesta ordem:
       | bolsa    | tipo | componente           | coletada ha dias |
       | primeira | A+   | CONCENTRADO_HEMACIAS | 1                |
@@ -17,23 +17,24 @@ Funcionalidade: Processar alocação provisória U1
     E o hospital cria uma requisição "URGENTE" de 1 "CONCENTRADO_HEMACIAS" "A+"
     Quando processo a alocação da requisição
     Então a API responde 201
-    E a política aplicada é "PROVISORIA_U1"
-    E a bolsa alocada é "primeira"
+    E a política aplicada é "FEFO_COMPATIVEL"
+    E a bolsa alocada é "segunda"
     E ao consultar novamente a requisição está com status "ALOCADA"
-    E a bolsa "primeira" está com status "ALOCADA"
-    E a bolsa "segunda" está com status "DISPONIVEL"
+    E a bolsa "segunda" está com status "ALOCADA"
+    E a bolsa "primeira" está com status "DISPONIVEL"
 
   @R1-03B
-  Cenário: tipo diferente não é usado, porque a U1 não aplica compatibilidade ABO/Rh
+  Cenário: bolsa O negativo é aceita para requisição A positivo pela compatibilidade ABO/Rh
     Dado as doações registradas no hemocentro, nesta ordem:
       | bolsa     | tipo | componente           | coletada ha dias |
       | universal | O-   | CONCENTRADO_HEMACIAS | 1                |
     E o hospital cria uma requisição "EMERGENCIA" de 1 "CONCENTRADO_HEMACIAS" "A+"
     Quando processo a alocação da requisição
-    Então a API responde 409
-    E a resposta explica que "continua na fila"
-    E ao consultar novamente a requisição está com status "NA_FILA"
-    E a bolsa "universal" está com status "DISPONIVEL"
+    Então a API responde 201
+    E a política aplicada é "FEFO_COMPATIVEL"
+    E a bolsa alocada é "universal"
+    E ao consultar novamente a requisição está com status "ALOCADA"
+    E a bolsa "universal" está com status "ALOCADA"
 
   @R1-03B
   Cenário: bolsa vencida é recusada e a requisição continua na fila

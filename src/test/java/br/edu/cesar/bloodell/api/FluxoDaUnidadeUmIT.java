@@ -144,8 +144,8 @@ class FluxoDaUnidadeUmIT extends TesteDeIntegracao {
 
     @Test
     @Order(6)
-    @DisplayName("a alocacao devolve os passos reais e marca a politica como provisoria")
-    void alocacaoProvisoria() {
+    @DisplayName("a alocacao devolve os passos reais e marca a politica FEFO compativel")
+    void alocacaoFefoCompativel() {
         List<Map<String, Object>> fila = cliente.getForObject("/api/v1/requisicoes/fila", List.class);
         String codigo = (String) fila.get(0).get("codigo");
 
@@ -165,8 +165,8 @@ class FluxoDaUnidadeUmIT extends TesteDeIntegracao {
 
         if (resposta.getStatusCode() == HttpStatus.CREATED) {
             Map<String, Object> corpo = resposta.getBody();
-            assertThat((String) corpo.get("politicaAplicada")).isEqualTo("PROVISORIA_U1");
-            assertThat((String) corpo.get("avisoAcademico")).contains("sem FEFO");
+            assertThat((String) corpo.get("politicaAplicada")).isEqualTo("FEFO_COMPATIVEL");
+            assertThat((String) corpo.get("avisoAcademico")).contains("FEFO");
             assertThat((List<?>) corpo.get("passos")).isNotEmpty();
             assertThat((List<?>) corpo.get("bolsas")).isNotEmpty();
         } else {
