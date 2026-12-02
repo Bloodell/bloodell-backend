@@ -6,8 +6,8 @@ import br.edu.cesar.bloodell.aed.u2.IndiceEstoqueHash;
 import br.edu.cesar.bloodell.aed.u2.MatrizCompatibilidade;
 import br.edu.cesar.bloodell.aed.u2.Roteirizador;
 import br.edu.cesar.bloodell.aed.u2.VizinhoMaisProximoRoteirizador;
-import br.edu.cesar.bloodell.alocacao.dominio.AlocacaoProvisoriaU1;
-import br.edu.cesar.bloodell.alocacao.dominio.PoliticaDeAlocacao;
+import br.edu.cesar.bloodell.alocacao.negocio.dominio.AlocacaoProvisoriaU1;
+import br.edu.cesar.bloodell.alocacao.negocio.dominio.PoliticaDeAlocacao;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 

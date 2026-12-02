@@ -4,22 +4,22 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import br.edu.cesar.bloodell.compartilhado.dominio.CoordenadaGeo;
 import br.edu.cesar.bloodell.compartilhado.dominio.Endereco;
-import br.edu.cesar.bloodell.entrega.infraestrutura.EntregaRepository;
-import br.edu.cesar.bloodell.requisicao.dominio.Prioridade;
-import br.edu.cesar.bloodell.requisicao.dominio.Requisicao;
-import br.edu.cesar.bloodell.requisicao.dominio.StatusRequisicao;
-import br.edu.cesar.bloodell.requisicao.infraestrutura.RequisicaoRepository;
+import br.edu.cesar.bloodell.rastreabilidade.dados.EntregaRepositoryJpa;
+import br.edu.cesar.bloodell.requisicao.negocio.dominio.Prioridade;
+import br.edu.cesar.bloodell.requisicao.dados.orm.Requisicao;
+import br.edu.cesar.bloodell.requisicao.negocio.dominio.StatusRequisicao;
+import br.edu.cesar.bloodell.requisicao.dados.RequisicaoRepositoryJpa;
 import br.edu.cesar.bloodell.suporte.TesteDeIntegracao;
-import br.edu.cesar.bloodell.unidade.dominio.Hemocentro;
-import br.edu.cesar.bloodell.unidade.dominio.Hospital;
-import br.edu.cesar.bloodell.unidade.dominio.Unidade;
-import br.edu.cesar.bloodell.unidade.infraestrutura.UnidadeRepository;
-import br.edu.cesar.bloodell.veiculo.dominio.Veiculo;
+import br.edu.cesar.bloodell.suporte.dados.orm.Hemocentro;
+import br.edu.cesar.bloodell.suporte.dados.orm.Hospital;
+import br.edu.cesar.bloodell.suporte.dados.orm.Unidade;
+import br.edu.cesar.bloodell.suporte.dados.UnidadeRepositoryJpa;
+import br.edu.cesar.bloodell.suporte.dados.orm.Veiculo;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
-import br.edu.cesar.bloodell.veiculo.infraestrutura.VeiculoRepository;
+import br.edu.cesar.bloodell.suporte.dados.VeiculoRepositoryJpa;
 import java.util.Map;
 import java.util.UUID;
 import org.junit.jupiter.api.DisplayName;
@@ -36,10 +36,10 @@ class EntregaIT extends TesteDeIntegracao {
     private static final ObjectMapper JSON = new ObjectMapper();
 
     @Autowired private TestRestTemplate cliente;
-    @Autowired private UnidadeRepository unidades;
-    @Autowired private VeiculoRepository veiculos;
-    @Autowired private RequisicaoRepository requisicoes;
-    @Autowired private EntregaRepository entregas;
+    @Autowired private UnidadeRepositoryJpa unidades;
+    @Autowired private VeiculoRepositoryJpa veiculos;
+    @Autowired private RequisicaoRepositoryJpa requisicoes;
+    @Autowired private EntregaRepositoryJpa entregas;
 
     @Test
     @DisplayName("a API planeja, despacha, transporta e conclui uma entrega persistida")

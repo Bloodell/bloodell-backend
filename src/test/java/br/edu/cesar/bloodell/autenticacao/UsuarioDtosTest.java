@@ -2,8 +2,8 @@ package br.edu.cesar.bloodell.autenticacao;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import br.edu.cesar.bloodell.autenticacao.apresentacao.UsuarioDtos;
-import br.edu.cesar.bloodell.autenticacao.dominio.Perfil;
+import br.edu.cesar.bloodell.suporte.apresentacao.UsuarioDtos;
+import br.edu.cesar.bloodell.suporte.negocio.dominio.Perfil;
 import org.junit.jupiter.api.Test;
 import tools.jackson.databind.ObjectMapper;
 

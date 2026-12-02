@@ -6,10 +6,10 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import br.edu.cesar.bloodell.compartilhado.dominio.CoordenadaGeo;
 import br.edu.cesar.bloodell.compartilhado.dominio.Endereco;
 import br.edu.cesar.bloodell.compartilhado.excecao.RegraDeNegocioException;
-import br.edu.cesar.bloodell.unidade.dominio.Hemocentro;
-import br.edu.cesar.bloodell.unidade.dominio.Unidade;
-import br.edu.cesar.bloodell.veiculo.dominio.StatusVeiculo;
-import br.edu.cesar.bloodell.veiculo.dominio.Veiculo;
+import br.edu.cesar.bloodell.suporte.dados.orm.Hemocentro;
+import br.edu.cesar.bloodell.suporte.dados.orm.Unidade;
+import br.edu.cesar.bloodell.suporte.negocio.dominio.StatusVeiculo;
+import br.edu.cesar.bloodell.suporte.dados.orm.Veiculo;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 

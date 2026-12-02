@@ -2,20 +2,20 @@ package br.edu.cesar.bloodell.telemetria;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import br.edu.cesar.bloodell.alerta.infraestrutura.AlertaRepository;
+import br.edu.cesar.bloodell.telemetriaealertas.dados.AlertaRepositoryJpa;
 import br.edu.cesar.bloodell.compartilhado.dominio.CoordenadaGeo;
 import br.edu.cesar.bloodell.compartilhado.dominio.Endereco;
 import br.edu.cesar.bloodell.suporte.TesteDeIntegracao;
-import br.edu.cesar.bloodell.telemetria.aplicacao.TelemetriaService;
-import br.edu.cesar.bloodell.telemetria.apresentacao.TelemetriaDtos.LeituraEntrada;
-import br.edu.cesar.bloodell.telemetria.infraestrutura.LeituraTelemetriaRepository;
-import br.edu.cesar.bloodell.telemetria.infraestrutura.MetricasDeIngestao;
-import br.edu.cesar.bloodell.telemetria.infraestrutura.ProcessadorDeTelemetria;
-import br.edu.cesar.bloodell.unidade.dominio.Hemocentro;
-import br.edu.cesar.bloodell.unidade.dominio.Unidade;
-import br.edu.cesar.bloodell.unidade.infraestrutura.UnidadeRepository;
-import br.edu.cesar.bloodell.veiculo.dominio.Veiculo;
-import br.edu.cesar.bloodell.veiculo.infraestrutura.VeiculoRepository;
+import br.edu.cesar.bloodell.telemetriaealertas.negocio.aplicacao.TelemetriaService;
+import br.edu.cesar.bloodell.telemetriaealertas.apresentacao.TelemetriaDtos.LeituraEntrada;
+import br.edu.cesar.bloodell.telemetriaealertas.dados.LeituraTelemetriaRepositoryJpa;
+import br.edu.cesar.bloodell.telemetriaealertas.dados.MetricasDeIngestao;
+import br.edu.cesar.bloodell.telemetriaealertas.dados.ProcessadorDeTelemetria;
+import br.edu.cesar.bloodell.suporte.dados.orm.Hemocentro;
+import br.edu.cesar.bloodell.suporte.dados.orm.Unidade;
+import br.edu.cesar.bloodell.suporte.dados.UnidadeRepositoryJpa;
+import br.edu.cesar.bloodell.suporte.dados.orm.Veiculo;
+import br.edu.cesar.bloodell.suporte.dados.VeiculoRepositoryJpa;
 import java.math.BigDecimal;
 import java.time.OffsetDateTime;
 import java.util.concurrent.CountDownLatch;
@@ -42,16 +42,16 @@ class IngestaoDeTelemetriaIT extends TesteDeIntegracao {
     private MetricasDeIngestao metricas;
 
     @Autowired
-    private LeituraTelemetriaRepository leituras;
+    private LeituraTelemetriaRepositoryJpa leituras;
 
     @Autowired
-    private AlertaRepository alertas;
+    private AlertaRepositoryJpa alertas;
 
     @Autowired
-    private UnidadeRepository unidades;
+    private UnidadeRepositoryJpa unidades;
 
     @Autowired
-    private VeiculoRepository veiculos;
+    private VeiculoRepositoryJpa veiculos;
 
     @Test
     @DisplayName("400 leituras de 8 produtores simultaneos chegam todas ao banco")

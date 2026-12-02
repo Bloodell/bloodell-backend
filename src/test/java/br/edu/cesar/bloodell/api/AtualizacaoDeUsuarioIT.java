@@ -2,9 +2,9 @@ package br.edu.cesar.bloodell.api;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import br.edu.cesar.bloodell.autenticacao.dominio.Perfil;
-import br.edu.cesar.bloodell.autenticacao.dominio.Usuario;
-import br.edu.cesar.bloodell.autenticacao.infraestrutura.UsuarioRepository;
+import br.edu.cesar.bloodell.suporte.negocio.dominio.Perfil;
+import br.edu.cesar.bloodell.suporte.dados.orm.Usuario;
+import br.edu.cesar.bloodell.suporte.dados.UsuarioRepositoryJpa;
 import br.edu.cesar.bloodell.suporte.TesteDeIntegracao;
 import java.net.URI;
 import java.net.http.HttpClient;
@@ -61,7 +61,7 @@ class AtualizacaoDeUsuarioIT extends TesteDeIntegracao {
     private static final String SEGREDO = Base64.getEncoder().encodeToString(new SecureRandom().generateSeed(32));
     private static final HttpClient HTTP = HttpClient.newHttpClient();
     @Autowired private TestRestTemplate cliente;
-    @Autowired private UsuarioRepository usuarios;
+    @Autowired private UsuarioRepositoryJpa usuarios;
     @Autowired private PasswordEncoder senhas;
     @Autowired private JwtEncoder emissor;
     @Autowired private JdbcTemplate jdbc;

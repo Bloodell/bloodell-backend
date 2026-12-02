@@ -1,7 +1,7 @@
 package br.edu.cesar.bloodell.config;
 
-import br.edu.cesar.bloodell.autenticacao.infraestrutura.IdentidadeJwt;
-import br.edu.cesar.bloodell.autenticacao.infraestrutura.UsuarioRepository;
+import br.edu.cesar.bloodell.suporte.dados.IdentidadeJwt;
+import br.edu.cesar.bloodell.suporte.dados.UsuarioRepositoryJpa;
 import br.edu.cesar.bloodell.compartilhado.apresentacao.ProblemaApi;
 import jakarta.servlet.DispatcherType;
 import org.springframework.beans.factory.ObjectProvider;
@@ -52,7 +52,7 @@ public class ConfiguracaoSeguranca {
 
     @Bean
     public SecurityFilterChain seguranca(HttpSecurity http, PropriedadesBloodell propriedades,
-            ObjectProvider<JwtDecoder> decoder, UsuarioRepository usuarios,
+            ObjectProvider<JwtDecoder> decoder, UsuarioRepositoryJpa usuarios,
             AuthenticationEntryPoint respostaNaoAutenticada, AccessDeniedHandler respostaSemPermissao,
             @Value("${management.server.port:-1}") int portaDeGestao) throws Exception {
         // Credenciais apenas no Authorization Bearer; sem sessao/cookie de autenticacao.

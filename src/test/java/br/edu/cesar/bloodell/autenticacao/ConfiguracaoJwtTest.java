@@ -2,8 +2,8 @@ package br.edu.cesar.bloodell.autenticacao;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
-import br.edu.cesar.bloodell.autenticacao.infraestrutura.ConfiguracaoJwt;
-import br.edu.cesar.bloodell.autenticacao.infraestrutura.PropriedadesJwt;
+import br.edu.cesar.bloodell.suporte.dados.ConfiguracaoJwt;
+import br.edu.cesar.bloodell.suporte.dados.PropriedadesJwt;
 import java.security.SecureRandom;
 import java.time.Duration;
 import java.util.Base64;

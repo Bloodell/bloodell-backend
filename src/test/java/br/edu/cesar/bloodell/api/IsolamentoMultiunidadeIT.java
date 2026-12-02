@@ -1,9 +1,10 @@
 package br.edu.cesar.bloodell.api;
 
 import br.edu.cesar.bloodell.suporte.TesteDeIntegracao;
-import br.edu.cesar.bloodell.autenticacao.dominio.*;
-import br.edu.cesar.bloodell.autenticacao.infraestrutura.UsuarioRepository;
-import br.edu.cesar.bloodell.telemetria.infraestrutura.ProcessadorDeTelemetria;
+import br.edu.cesar.bloodell.suporte.dados.orm.*;
+import br.edu.cesar.bloodell.suporte.negocio.dominio.*;
+import br.edu.cesar.bloodell.suporte.dados.UsuarioRepositoryJpa;
+import br.edu.cesar.bloodell.telemetriaealertas.dados.ProcessadorDeTelemetria;
 import java.security.SecureRandom;
 import java.util.*;
 import org.junit.jupiter.api.*;
@@ -31,7 +32,7 @@ class IsolamentoMultiunidadeIT extends TesteDeIntegracao {
     }
     @Autowired TestRestTemplate http;
     @Autowired JdbcTemplate jdbc;
-    @Autowired UsuarioRepository usuarios;
+    @Autowired UsuarioRepositoryJpa usuarios;
     @Autowired PasswordEncoder senhas;
     @Autowired ProcessadorDeTelemetria processador;
     private String tokenA, tokenB, tokenAdmin, tokenSemVinculo;
