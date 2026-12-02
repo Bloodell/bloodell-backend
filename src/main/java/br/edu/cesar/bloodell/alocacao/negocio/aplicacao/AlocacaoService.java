@@ -67,6 +67,18 @@ public class AlocacaoService {
 
     @Transactional
     public ResultadoAlocacaoResposta processar(Long requisicaoId) {
+        return processar(requisicaoId, LocalDate.now());
+    }
+
+    /**
+     * Executa a alocação contra uma data de referência explícita. A sobrecarga é
+     * usada por cenários determinísticos; a API pública segue delegando para hoje.
+     */
+    @Transactional
+    public ResultadoAlocacaoResposta processar(Long requisicaoId, LocalDate dataAtual) {
+        if (dataAtual == null) {
+            throw new IllegalArgumentException("Data atual é obrigatória para processar a alocação.");
+        }
         Requisicao requisicao = requisicaoService.buscarEntidade(requisicaoId);
         DiarioDaDecisao diario = new DiarioDaDecisao();
 
@@ -100,7 +112,7 @@ public class AlocacaoService {
 
         ListaEstoque estoque = montarListaDeEstoque(hemocentroId);
 
-        LocalDate hoje = LocalDate.now();
+        LocalDate hoje = dataAtual;
         List<BolsaAlocadaResposta> alocadas = new ArrayList<>();
         int solicitado = 0;
 
@@ -117,7 +129,7 @@ public class AlocacaoService {
                             item.faltando()));
 
             while (!item.totalmenteAtendido()) {
-                BolsaAed candidata = politica.escolher(estoque, tipoPedido, componente, diario);
+                BolsaAed candidata = politica.escolher(estoque, tipoPedido, componente, diario, hoje);
                 if (candidata == null) {
                     break;
                 }
