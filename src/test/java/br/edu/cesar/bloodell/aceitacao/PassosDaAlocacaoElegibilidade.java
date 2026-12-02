@@ -86,11 +86,13 @@ public class PassosDaAlocacaoElegibilidade {
             transacao.executeWithoutResult(ignorado -> sincronizadorDeEstoque.registrarEntrada(persistida));
             bolsasDoCenario.add(persistida);
         }
-        assertThat(estoque.findByUnidadeIdAndComponenteAndTipoSanguineo_AboAndTipoSanguineo_Rh(
+        int quantidadeEmEstoque = estoque.findByUnidadeIdAndComponenteAndTipoSanguineo_AboAndTipoSanguineo_Rh(
                 hemocentro.getId(), br.edu.cesar.bloodell.compartilhado.dominio.TipoComponente.valueOf(componente),
                 br.edu.cesar.bloodell.compartilhado.dominio.Abo.doTexto("O"),
-                br.edu.cesar.bloodell.compartilhado.dominio.Rh.doTexto("+")))
-                .get().getQuantidade()).isEqualTo(tabela.height() - 1);
+                br.edu.cesar.bloodell.compartilhado.dominio.Rh.doTexto("+"))
+                .orElseThrow()
+                .getQuantidade();
+        assertThat(quantidadeEmEstoque).isEqualTo(tabela.height() - 1);
     }
 
     @Dado("a data atual do sistema é {string}")
