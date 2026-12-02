@@ -15,6 +15,8 @@ import br.edu.cesar.bloodell.compartilhado.dominio.Endereco;
 import br.edu.cesar.bloodell.doacaoebolsa.dados.BolsaRepositoryJpa;
 import br.edu.cesar.bloodell.doacaoebolsa.dados.orm.Bolsa;
 import br.edu.cesar.bloodell.doacaoebolsa.negocio.dominio.EstadoBolsa;
+import br.edu.cesar.bloodell.estoque.dados.EstoqueItemRepositoryJpa;
+import br.edu.cesar.bloodell.estoque.negocio.aplicacao.SincronizadorDeEstoque;
 import br.edu.cesar.bloodell.rastreabilidade.dados.EventoRastreabilidadeRepositoryJpa;
 import br.edu.cesar.bloodell.requisicao.dados.RequisicaoRepositoryJpa;
 import br.edu.cesar.bloodell.requisicao.dados.orm.ItemRequisicao;
@@ -35,6 +37,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.transaction.support.TransactionTemplate;
 
 /** Steps do cenário R3; a decisão de elegibilidade é determinística e o efeito é persistido pelo serviço real. */
 public class PassosDaAlocacaoElegibilidade {
@@ -44,6 +47,9 @@ public class PassosDaAlocacaoElegibilidade {
     @Autowired private BolsaRepositoryJpa bolsas;
     @Autowired private RequisicaoRepositoryJpa requisicoes;
     @Autowired private EventoRastreabilidadeRepositoryJpa eventos;
+    @Autowired private EstoqueItemRepositoryJpa estoque;
+    @Autowired private SincronizadorDeEstoque sincronizadorDeEstoque;
+    @Autowired private TransactionTemplate transacao;
 
     private Unidade hemocentro;
     private Requisicao requisicao;
@@ -76,8 +82,15 @@ public class PassosDaAlocacaoElegibilidade {
                     validade.minusDays(10), validade, hemocentro, null, sequencia++);
             bolsa.armazenar();
             assertThat(bolsa.getStatus().name()).isEqualTo(linha.get("estado"));
-            bolsasDoCenario.add(bolsas.save(bolsa));
+            Bolsa persistida = bolsas.save(bolsa);
+            transacao.executeWithoutResult(ignorado -> sincronizadorDeEstoque.registrarEntrada(persistida));
+            bolsasDoCenario.add(persistida);
         }
+        assertThat(estoque.findByUnidadeIdAndComponenteAndTipoSanguineo_AboAndTipoSanguineo_Rh(
+                hemocentro.getId(), br.edu.cesar.bloodell.compartilhado.dominio.TipoComponente.valueOf(componente),
+                br.edu.cesar.bloodell.compartilhado.dominio.Abo.doTexto("O"),
+                br.edu.cesar.bloodell.compartilhado.dominio.Rh.doTexto("+")))
+                .get().getQuantidade()).isEqualTo(tabela.height() - 1);
     }
 
     @Dado("a data atual do sistema é {string}")
