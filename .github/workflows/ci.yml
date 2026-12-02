@@ -2,9 +2,7 @@ name: CI backend
 
 on:
   push:
-    branches: [main, dev, 'feat/**', 'feature/**', 'fix/**']
   pull_request:
-    branches: [main, dev]
 
 concurrency:
   group: ci-backend-${{ github.ref }}
@@ -37,8 +35,10 @@ jobs:
       - name: Instalar compilador C11
         run: sudo apt-get update && sudo apt-get install -y build-essential
 
-      - name: mvnw verify
-        run: ./mvnw -B verify
+      # O ciclo verify executa Surefire (unitários) e Failsafe, incluindo
+      # AceitacaoIT, que é o executor dos cenários Cucumber em src/test/resources.
+      - name: Testes unitários, integração e BDD Cucumber
+        run: ./mvnw -B verify -Dcucumber.publish.quiet=true
 
       - name: Guardar as saidas da paridade
         if: always()
@@ -131,7 +131,7 @@ jobs:
           test -n "$EC2_HOST"
           docker save "bloodell-backend:${GITHUB_SHA}" | gzip | ssh -o BatchMode=yes -i ~/.ssh/bloodell_deploy "arthur@${EC2_HOST}" 'gunzip | docker load'
 
-      - name: Publicar e conferir saude
+      - name: Publicar e executar smoke tests
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         env:
           EC2_HOST: ${{ vars.EC2_HOST }}
@@ -150,7 +150,10 @@ jobs:
           export COMPOSE_FILE=compose.yaml:compose.deploy.yaml
           docker compose config --quiet
           docker compose up -d --no-build --wait --wait-timeout 240
-          docker compose exec -T api curl -fsS http://localhost:8081/actuator/health
+          health="$(docker compose exec -T api curl -fsS http://localhost:8081/actuator/health)"
+          printf '%s' "$health" | grep -Eq '"status"[[:space:]]*:[[:space:]]*"UP"'
+          # A API exige token: 401 confirma que a versão recém-publicada responde.
+          test "$(docker compose exec -T api curl -sS -o /dev/null -w '%{http_code}' http://localhost:8080/api/v1/hemocentros)" = 401
           python3 scripts/verificar-observabilidade.py
           REMOTE
           curl -fsS "https://${EC2_HOST}/grafana/api/health" | jq -e '.database == "ok"'

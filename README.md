@@ -27,6 +27,38 @@ Frontend em repositório separado: `bloodell-frontend`.
 Sem Lombok e sem nenhum gerador de boilerplate: construtores, getters, `equals` e
 `hashCode` são escritos à mão.
 
+## Arquitetura
+
+O Bloodell é um monólito modular com seis bounded contexts de negócio:
+`alocacao`, `doacaoebolsa`, `estoque`, `requisicao`, `rastreabilidade` e
+`telemetriaealertas`. O contexto `suporte` reúne os cadastros auxiliares. Em
+cada contexto, `apresentacao` concentra REST, DTOs e erros HTTP; `negocio`
+separa `aplicacao` (casos de uso transacionais) de `dominio` (agregados,
+políticas e portas); e `dados` contém os adaptadores de persistência, JPA e ORM.
+
+O agregado raiz `Alocacao` fica em
+`br.edu.cesar.bloodell.alocacao.negocio.dominio.Alocacao` e aplica a política
+FEFO compatível para selecionar bolsas elegíveis. Veja a visão detalhada em
+[docs/arquitetura/](docs/arquitetura/README.md).
+
+Para executar localmente os testes unitários, use `./mvnw -B test`. Para os
+cenários Cucumber, use `./mvnw -B verify -Dit.test=AceitacaoIT` (requer Docker
+para o PostgreSQL de Testcontainers). A aplicação em produção está em
+https://34.235.158.105/.
+
+## Uso de IA
+
+Conforme a política **PO-CESAR-021**, o uso de Codex/IA generativa neste projeto
+é da categoria **Condicionado**: as sugestões são revisadas, testadas e aceitas
+sob responsabilidade do squad.
+
+| Ferramenta | Etapa e finalidade | Validação e revisão do squad |
+|---|---|---|
+| Codex / IA generativa | Refatoração DDD: apoio à reorganização por bounded contexts e camadas. | Revisão humana de fronteiras, imports e dependências; compilação e testes. |
+| Codex / IA generativa | TDD: apoio na criação e implementação de testes e do modelo de domínio. | Ciclo vermelho-verde registrado no Git; revisão de invariantes e execução do Maven. |
+| Codex / IA generativa | BDD: apoio a cenários Gherkin e step definitions do Cucumber. | Revisão do vocabulário com o domínio e execução dos cenários de aceitação. |
+| Codex / IA generativa | CI/CD: apoio à configuração de testes obrigatórios e smoke tests de deploy. | Revisão do workflow, validação em CI e confirmação do health check pós-deploy. |
+
 ## De zero à API rodando (≈ 15 minutos)
 
 Pré-requisitos: **Git**, **Docker Desktop** (ou Docker Engine) e, para o build local,
