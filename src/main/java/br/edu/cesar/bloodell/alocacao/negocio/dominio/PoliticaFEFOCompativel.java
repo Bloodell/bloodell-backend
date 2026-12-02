@@ -30,12 +30,18 @@ public final class PoliticaFEFOCompativel implements PoliticaDeAlocacao {
 
     @Override
     public BolsaAed escolher(ListaEstoque estoque, String tipoSolicitado, String componente, DiarioDaDecisao diario) {
+        return escolher(estoque, tipoSolicitado, componente, diario, LocalDate.now());
+    }
+
+    @Override
+    public BolsaAed escolher(ListaEstoque estoque, String tipoSolicitado, String componente,
+                             DiarioDaDecisao diario, LocalDate dataAtual) {
         CriterioElegibilidade criterio = new CriterioElegibilidade(
                 parseTipo(tipoSolicitado), new TipoComponente(componente), 1);
         List<BolsaParaAlocacao> candidatas = Arrays.stream(estoque.paraVetor())
                 .map(this::paraCandidata)
                 .toList();
-        Optional<BolsaParaAlocacao> escolhida = selecionar(candidatas, criterio, LocalDate.now());
+        Optional<BolsaParaAlocacao> escolhida = selecionar(candidatas, criterio, dataAtual);
         if (escolhida.isEmpty()) {
             diario.anotar("fefo", "Nenhuma bolsa disponível e compatível encontrada.", "sem bolsa elegível");
             return null;
