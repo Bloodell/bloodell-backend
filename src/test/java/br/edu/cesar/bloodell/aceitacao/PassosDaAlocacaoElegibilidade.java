@@ -64,7 +64,7 @@ public class PassosDaAlocacaoElegibilidade {
         requisicao = requisicoes.save(requisicao);
     }
 
-    @Dado("existem no estoque do hemocentro {string} as bolsas sintéticas (tipo {string}, {string}):")
+    @Dado("existem no estoque do hemocentro {string} as bolsas sintéticas \\(tipo {string}, {string}\\):")
     public void existemBolsasNoEstoque(String nomeHemocentro, String tipo, String componente, DataTable tabela) {
         hemocentro = unidades.save(new Hemocentro(nomeHemocentro, endereco(), new CoordenadaGeo(-8.05, -34.88)));
         long sequencia = 1;
