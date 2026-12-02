@@ -3,9 +3,9 @@ package br.edu.cesar.bloodell.api;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import br.edu.cesar.bloodell.suporte.TesteDeIntegracao;
-import br.edu.cesar.bloodell.autenticacao.dominio.Perfil;
-import br.edu.cesar.bloodell.autenticacao.dominio.Usuario;
-import br.edu.cesar.bloodell.autenticacao.infraestrutura.UsuarioRepository;
+import br.edu.cesar.bloodell.suporte.negocio.dominio.Perfil;
+import br.edu.cesar.bloodell.suporte.dados.orm.Usuario;
+import br.edu.cesar.bloodell.suporte.dados.UsuarioRepositoryJpa;
 import com.nimbusds.jose.jwk.source.ImmutableSecret;
 import java.security.SecureRandom;
 import java.time.Instant;
@@ -38,7 +38,7 @@ class AutenticacaoIT extends TesteDeIntegracao {
 
     private static final String SEGREDO = segredoAleatorio();
     private static final String SENHA = "Senha sintetica de teste!";
-    @Autowired private UsuarioRepository usuarios;
+    @Autowired private UsuarioRepositoryJpa usuarios;
     @Autowired private PasswordEncoder senhas;
     @Autowired private JwtEncoder emissor;
     @Autowired private JwtDecoder decoder;

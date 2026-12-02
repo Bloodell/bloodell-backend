@@ -1,7 +1,7 @@
 package br.edu.cesar.bloodell.requisicao.apresentacao;
 
 import br.edu.cesar.bloodell.compartilhado.dominio.TipoComponente;
-import br.edu.cesar.bloodell.requisicao.dominio.Prioridade;
+import br.edu.cesar.bloodell.requisicao.negocio.dominio.Prioridade;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotEmpty;

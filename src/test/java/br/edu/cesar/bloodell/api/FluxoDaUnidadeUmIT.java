@@ -2,7 +2,7 @@ package br.edu.cesar.bloodell.api;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import br.edu.cesar.bloodell.doacao.aplicacao.MetricasDeDoacao;
+import br.edu.cesar.bloodell.doacaoebolsa.negocio.aplicacao.MetricasDeDoacao;
 import br.edu.cesar.bloodell.suporte.TesteDeIntegracao;
 import io.micrometer.core.instrument.MeterRegistry;
 import java.util.List;

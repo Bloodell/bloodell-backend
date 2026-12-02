@@ -4,31 +4,33 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import br.edu.cesar.bloodell.compartilhado.dominio.CoordenadaGeo;
 import br.edu.cesar.bloodell.compartilhado.dominio.Endereco;
-import br.edu.cesar.bloodell.entrega.infraestrutura.EntregaRepository;
-import br.edu.cesar.bloodell.requisicao.dominio.Prioridade;
-import br.edu.cesar.bloodell.requisicao.dominio.Requisicao;
-import br.edu.cesar.bloodell.requisicao.dominio.StatusRequisicao;
-import br.edu.cesar.bloodell.requisicao.infraestrutura.RequisicaoRepository;
+import br.edu.cesar.bloodell.rastreabilidade.dados.EntregaRepositoryJpa;
+import br.edu.cesar.bloodell.requisicao.negocio.dominio.Prioridade;
+import br.edu.cesar.bloodell.requisicao.dados.orm.Requisicao;
+import br.edu.cesar.bloodell.requisicao.negocio.dominio.StatusRequisicao;
+import br.edu.cesar.bloodell.requisicao.dados.RequisicaoRepositoryJpa;
 import br.edu.cesar.bloodell.suporte.TesteDeIntegracao;
-import br.edu.cesar.bloodell.unidade.dominio.Hemocentro;
-import br.edu.cesar.bloodell.unidade.dominio.Hospital;
-import br.edu.cesar.bloodell.unidade.dominio.Unidade;
-import br.edu.cesar.bloodell.unidade.infraestrutura.UnidadeRepository;
-import br.edu.cesar.bloodell.veiculo.dominio.Veiculo;
+import br.edu.cesar.bloodell.suporte.dados.orm.Hemocentro;
+import br.edu.cesar.bloodell.suporte.dados.orm.Hospital;
+import br.edu.cesar.bloodell.suporte.dados.orm.Unidade;
+import br.edu.cesar.bloodell.suporte.dados.UnidadeRepositoryJpa;
+import br.edu.cesar.bloodell.suporte.dados.orm.Veiculo;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
-import br.edu.cesar.bloodell.veiculo.infraestrutura.VeiculoRepository;
+import br.edu.cesar.bloodell.suporte.dados.VeiculoRepositoryJpa;
 import java.util.Map;
 import java.util.UUID;
 import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.resttestclient.TestRestTemplate;
 import org.springframework.boot.resttestclient.autoconfigure.AutoConfigureTestRestTemplate;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.jdbc.core.JdbcTemplate;
 
 @AutoConfigureTestRestTemplate
 class EntregaIT extends TesteDeIntegracao {
@@ -36,10 +38,22 @@ class EntregaIT extends TesteDeIntegracao {
     private static final ObjectMapper JSON = new ObjectMapper();
 
     @Autowired private TestRestTemplate cliente;
-    @Autowired private UnidadeRepository unidades;
-    @Autowired private VeiculoRepository veiculos;
-    @Autowired private RequisicaoRepository requisicoes;
-    @Autowired private EntregaRepository entregas;
+    @Autowired private UnidadeRepositoryJpa unidades;
+    @Autowired private VeiculoRepositoryJpa veiculos;
+    @Autowired private RequisicaoRepositoryJpa requisicoes;
+    @Autowired private EntregaRepositoryJpa entregas;
+    @Autowired private JdbcTemplate jdbc;
+
+    /**
+     * O PostgreSQL do suporte de integração é compartilhado pelas classes. Alguns
+     * cenários inserem unidades com IDs explícitos, deixando a sequence desalinhada.
+     * Cada cenário desta classe começa, portanto, com as tabelas e as sequences
+     * reiniciadas, em vez de assumir que o próximo ID está livre.
+     */
+    @BeforeEach
+    void isolarDadosDoCenario() {
+        limparBanco(jdbc);
+    }
 
     @Test
     @DisplayName("a API planeja, despacha, transporta e conclui uma entrega persistida")

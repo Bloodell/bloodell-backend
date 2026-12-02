@@ -1,7 +1,7 @@
 package br.edu.cesar.bloodell.estoque.apresentacao;
 
 import br.edu.cesar.bloodell.compartilhado.dominio.TipoComponente;
-import br.edu.cesar.bloodell.estoque.aplicacao.EstoqueService;
+import br.edu.cesar.bloodell.estoque.negocio.aplicacao.EstoqueService;
 import br.edu.cesar.bloodell.estoque.apresentacao.EstoqueDtos.EstoqueItemResposta;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;

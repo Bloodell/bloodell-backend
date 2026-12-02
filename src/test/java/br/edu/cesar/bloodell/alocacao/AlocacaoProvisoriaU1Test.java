@@ -4,8 +4,8 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import br.edu.cesar.bloodell.aed.contratos.BolsaAed;
 import br.edu.cesar.bloodell.aed.u1.ListaEstoque;
-import br.edu.cesar.bloodell.alocacao.dominio.AlocacaoProvisoriaU1;
-import br.edu.cesar.bloodell.alocacao.dominio.DiarioDaDecisao;
+import br.edu.cesar.bloodell.alocacao.negocio.dominio.AlocacaoProvisoriaU1;
+import br.edu.cesar.bloodell.alocacao.negocio.dominio.DiarioDaDecisao;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 

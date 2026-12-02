@@ -1,17 +1,20 @@
 package br.edu.cesar.bloodell.autenticacao;
 
-import br.edu.cesar.bloodell.autenticacao.aplicacao.AcessoUnidade;
-import br.edu.cesar.bloodell.autenticacao.apresentacao.AutenticacaoDtos.UsuarioAtual;
-import br.edu.cesar.bloodell.autenticacao.dominio.*;
-import br.edu.cesar.bloodell.autenticacao.infraestrutura.*;
+import br.edu.cesar.bloodell.suporte.negocio.aplicacao.AcessoUnidade;
+import br.edu.cesar.bloodell.suporte.apresentacao.AutenticacaoDtos.UsuarioAtual;
+import br.edu.cesar.bloodell.suporte.dados.orm.*;
+import br.edu.cesar.bloodell.suporte.negocio.dominio.*;
+import br.edu.cesar.bloodell.suporte.dados.*;
 import br.edu.cesar.bloodell.config.PropriedadesBloodell;
-import br.edu.cesar.bloodell.unidade.dominio.*;
-import br.edu.cesar.bloodell.requisicao.dominio.*;
-import br.edu.cesar.bloodell.entrega.dominio.Entrega;
-import br.edu.cesar.bloodell.veiculo.dominio.Veiculo;
-import br.edu.cesar.bloodell.bolsa.dominio.Bolsa;
-import br.edu.cesar.bloodell.rastreabilidade.dominio.EventoRastreabilidade;
-import br.edu.cesar.bloodell.alerta.dominio.Alerta;
+import br.edu.cesar.bloodell.suporte.dados.orm.*;
+import br.edu.cesar.bloodell.suporte.negocio.dominio.*;
+import br.edu.cesar.bloodell.requisicao.dados.orm.*;
+import br.edu.cesar.bloodell.requisicao.negocio.dominio.*;
+import br.edu.cesar.bloodell.rastreabilidade.dados.orm.Entrega;
+import br.edu.cesar.bloodell.suporte.dados.orm.Veiculo;
+import br.edu.cesar.bloodell.doacaoebolsa.dados.orm.Bolsa;
+import br.edu.cesar.bloodell.rastreabilidade.dados.orm.EventoRastreabilidade;
+import br.edu.cesar.bloodell.telemetriaealertas.dados.orm.Alerta;
 import jakarta.persistence.EntityManager;
 import java.util.*;
 import org.junit.jupiter.api.*;
@@ -23,7 +26,7 @@ import static org.assertj.core.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
 class AcessoUnidadeTest {
-    private final UsuarioRepository usuarios = mock(UsuarioRepository.class);
+    private final UsuarioRepositoryJpa usuarios = mock(UsuarioRepositoryJpa.class);
     private final VinculoDeUnidadeRepository vinculos = mock(VinculoDeUnidadeRepository.class);
     private final EntityManager entidades = mock(EntityManager.class);
     private final PropriedadesBloodell propriedades = new PropriedadesBloodell();

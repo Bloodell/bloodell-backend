@@ -1,14 +1,14 @@
 package br.edu.cesar.bloodell.requisicao.apresentacao;
 
-import br.edu.cesar.bloodell.alocacao.aplicacao.AlocacaoService;
+import br.edu.cesar.bloodell.alocacao.negocio.aplicacao.AlocacaoService;
 import br.edu.cesar.bloodell.alocacao.apresentacao.AlocacaoDtos.ResultadoAlocacaoResposta;
-import br.edu.cesar.bloodell.requisicao.aplicacao.RequisicaoService;
+import br.edu.cesar.bloodell.requisicao.negocio.aplicacao.RequisicaoService;
 import br.edu.cesar.bloodell.requisicao.apresentacao.RequisicaoDtos.ItemDaFilaResposta;
 import br.edu.cesar.bloodell.requisicao.apresentacao.RequisicaoDtos.AtualizacaoRequisicaoEntrada;
 import br.edu.cesar.bloodell.requisicao.apresentacao.RequisicaoDtos.RequisicaoEntrada;
 import br.edu.cesar.bloodell.requisicao.apresentacao.RequisicaoDtos.RequisicaoResposta;
-import br.edu.cesar.bloodell.requisicao.dominio.Prioridade;
-import br.edu.cesar.bloodell.requisicao.dominio.StatusRequisicao;
+import br.edu.cesar.bloodell.requisicao.negocio.dominio.Prioridade;
+import br.edu.cesar.bloodell.requisicao.negocio.dominio.StatusRequisicao;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;

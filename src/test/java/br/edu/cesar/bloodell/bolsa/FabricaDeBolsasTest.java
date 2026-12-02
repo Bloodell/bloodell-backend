@@ -2,16 +2,16 @@ package br.edu.cesar.bloodell.bolsa;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import br.edu.cesar.bloodell.bolsa.dominio.Bolsa;
-import br.edu.cesar.bloodell.bolsa.dominio.EstadoBolsa;
-import br.edu.cesar.bloodell.bolsa.dominio.FabricaDeBolsas;
+import br.edu.cesar.bloodell.doacaoebolsa.dados.orm.Bolsa;
+import br.edu.cesar.bloodell.doacaoebolsa.negocio.dominio.EstadoBolsa;
+import br.edu.cesar.bloodell.doacaoebolsa.negocio.dominio.FabricaDeBolsas;
 import br.edu.cesar.bloodell.compartilhado.dominio.CoordenadaGeo;
 import br.edu.cesar.bloodell.compartilhado.dominio.Endereco;
 import br.edu.cesar.bloodell.compartilhado.dominio.TipoComponente;
 import br.edu.cesar.bloodell.compartilhado.dominio.TipoSanguineo;
-import br.edu.cesar.bloodell.doacao.dominio.Doacao;
-import br.edu.cesar.bloodell.unidade.dominio.Hemocentro;
-import br.edu.cesar.bloodell.unidade.dominio.Unidade;
+import br.edu.cesar.bloodell.doacaoebolsa.dados.orm.Doacao;
+import br.edu.cesar.bloodell.suporte.dados.orm.Hemocentro;
+import br.edu.cesar.bloodell.suporte.dados.orm.Unidade;
 import java.time.LocalDate;
 import java.time.OffsetDateTime;
 import java.time.ZoneOffset;

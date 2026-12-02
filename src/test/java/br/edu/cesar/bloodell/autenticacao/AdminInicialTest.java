@@ -2,17 +2,17 @@ package br.edu.cesar.bloodell.autenticacao;
 
 import static org.assertj.core.api.Assertions.*;
 import static org.mockito.Mockito.*;
-import br.edu.cesar.bloodell.autenticacao.dominio.Perfil;
-import br.edu.cesar.bloodell.autenticacao.dominio.Usuario;
-import br.edu.cesar.bloodell.autenticacao.infraestrutura.AdminInicial;
-import br.edu.cesar.bloodell.autenticacao.infraestrutura.UsuarioRepository;
+import br.edu.cesar.bloodell.suporte.negocio.dominio.Perfil;
+import br.edu.cesar.bloodell.suporte.dados.orm.Usuario;
+import br.edu.cesar.bloodell.suporte.dados.AdminInicial;
+import br.edu.cesar.bloodell.suporte.dados.UsuarioRepositoryJpa;
 import java.util.Optional;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 
 class AdminInicialTest {
-    private final UsuarioRepository usuarios = mock(UsuarioRepository.class);
+    private final UsuarioRepositoryJpa usuarios = mock(UsuarioRepositoryJpa.class);
     private final BCryptPasswordEncoder senhas = new BCryptPasswordEncoder(4);
 
     @Test
