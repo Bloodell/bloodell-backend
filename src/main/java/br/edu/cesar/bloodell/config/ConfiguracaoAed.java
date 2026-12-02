@@ -6,7 +6,7 @@ import br.edu.cesar.bloodell.aed.u2.IndiceEstoqueHash;
 import br.edu.cesar.bloodell.aed.u2.MatrizCompatibilidade;
 import br.edu.cesar.bloodell.aed.u2.Roteirizador;
 import br.edu.cesar.bloodell.aed.u2.VizinhoMaisProximoRoteirizador;
-import br.edu.cesar.bloodell.alocacao.negocio.dominio.AlocacaoProvisoriaU1;
+import br.edu.cesar.bloodell.alocacao.negocio.dominio.PoliticaFEFOCompativel;
 import br.edu.cesar.bloodell.alocacao.negocio.dominio.PoliticaDeAlocacao;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -16,7 +16,7 @@ public class ConfiguracaoAed {
 
     @Bean
     public PoliticaDeAlocacao politicaDeAlocacao() {
-        return new AlocacaoProvisoriaU1();
+        return new PoliticaFEFOCompativel();
     }
 
     @Bean
