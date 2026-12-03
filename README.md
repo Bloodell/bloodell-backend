@@ -437,3 +437,4 @@ issues #41–#45, fechadas pelos PRs #36, #38 e #39.
 
 - [Vídeo 1 — Uso do sistema (novas histórias)](https://www.youtube.com/watch?v=2dES2zKdCJM)
 - [Vídeo 2 — Explicação do código das histórias](https://www.youtube.com/watch?v=wCdDvWbx23Y)
+- [Vídeo 3 — Explicação do DDD, TDD, BDD e CI/CD](https://drive.google.com/file/d/16CpIX_osDHl4g5XBKA1NTjmryU909NOs/view?usp=sharing)
